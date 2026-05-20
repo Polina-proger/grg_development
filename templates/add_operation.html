@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Добавление операции{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Добавление новой операции</h1>
+    <form action="{{ url_for('add_operation') }}" method="post">
+        <label>
+            Тип операции
+            <select name="type_operation" required>
+                <option value="INCOME">Доход</option>
+                <option value="EXPENSE">Расход</option>
+            </select>
+        </label>
+        <label>
+            Сумма в рублях
+            <input type="number" step="0.01" min="0" name="sum" required>
+        </label>
+        <label>
+            Дата операции
+            <input type="date" name="date" required>
+        </label>
+        <button class="button" type="submit">Сохранить операцию</button>
+    </form>
+</section>
+{% endblock %}

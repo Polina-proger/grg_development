@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="card grid">
+    <div>
+        <h1>WEB-приложение для учета финансов</h1>
+        <p class="lead">
+            Приложение реализует общую часть РГЗ и 11 вариант: хранение даты регистрации
+            пользователя и личный кабинет с числом операций.
+        </p>
+    </div>
+
+    {% if user %}
+        <div>
+            <a class="button" href="{{ url_for('lk') }}">Открыть личный кабинет</a>
+        </div>
+    {% else %}
+        <div class="nav-links">
+            <a class="button" href="{{ url_for('register') }}">Зарегистрироваться</a>
+            <a class="button" href="{{ url_for('login') }}">Войти</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

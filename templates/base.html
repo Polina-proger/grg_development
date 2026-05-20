@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Учет финансов{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f4f1ea;
+            --card: #fffdfa;
+            --text: #1e1e1e;
+            --accent: #1f6f78;
+            --accent-dark: #154f56;
+            --muted: #6c6c6c;
+            --success: #2d7a46;
+            --error: #a22c29;
+            --border: #ded7cc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Georgia", "Times New Roman", serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top right, rgba(31, 111, 120, 0.12), transparent 24%),
+                linear-gradient(180deg, #faf7f1 0%, #f1ece3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(960px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 48px;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 16px 20px;
+            background: rgba(255, 253, 250, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav a,
+        .nav button {
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 700;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 18px 40px rgba(62, 48, 31, 0.07);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .lead {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .button,
+        button.button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .button:hover,
+        button.button:hover {
+            background: var(--accent-dark);
+        }
+
+        .flash-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .flash {
+            padding: 14px 16px;
+            border-radius: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .flash.success {
+            background: var(--success);
+        }
+
+        .flash.error {
+            background: var(--error);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .profile {
+            display: grid;
+            gap: 12px;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        @media (max-width: 640px) {
+            .profile-row {
+                flex-direction: column;
+            }
+
+            th,
+            td {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('operations') }}">Операции</a>
+                <a href="{{ url_for('add_operation') }}">Добавить операцию</a>
+                <a href="{{ url_for('lk') }}">Личный кабинет</a>
+            </div>
+            <div class="nav-links">
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('login') }}">Сменить пользователя</a>
+                    <form action="{{ url_for('logout') }}" method="post">
+                        <button type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('register') }}">Регистрация</a>
+                    <a href="{{ url_for('login') }}">Вход</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

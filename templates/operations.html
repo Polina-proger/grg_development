@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Операции{% endblock %}
+
+{% block content %}
+<section class="card grid">
+    <div>
+        <h1>Операции пользователя</h1>
+        <form action="{{ url_for('operations') }}" method="get">
+            <label>
+                Валюта отображения
+                <select name="currency">
+                    <option value="RUB" {% if currency == "RUB" %}selected{% endif %}>RUB</option>
+                    <option value="USD" {% if currency == "USD" %}selected{% endif %}>USD</option>
+                    <option value="EUR" {% if currency == "EUR" %}selected{% endif %}>EUR</option>
+                </select>
+            </label>
+            <button class="button" type="submit">Показать</button>
+        </form>
+    </div>
+
+    {% if operations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>Тип</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for operation in operations %}
+                    <tr>
+                        <td>{{ operation.id }}</td>
+                        <td>{{ operation.date }}</td>
+                        <td>{{ operation.type_label }}</td>
+                        <td>{{ operation.amount }} {{ operation.currency }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="lead">Операции пока не добавлены.</p>
+    {% endif %}
+</section>
+{% endblock %}

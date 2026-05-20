@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Личный кабинет</h1>
+    <div class="profile">
+        <div class="profile-row">
+            <strong>Логин</strong>
+            <span>{{ profile.login }}</span>
+        </div>
+        <div class="profile-row">
+            <strong>Дата регистрации</strong>
+            <span>{{ profile.date }}</span>
+        </div>
+        <div class="profile-row">
+            <strong>Количество операций</strong>
+            <span>{{ profile.operation_count }}</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

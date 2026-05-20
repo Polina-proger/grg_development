@@ -4,3 +4,5 @@ __pycache__/
 report_render/
 cookies.txt
 .env
+
+.DS_Store
